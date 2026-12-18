@@ -1,0 +1,61 @@
+{
+  "version": "0.1",
+  "scope": "Judge each example against only its listed source sections, at the named release date where relevant. Claims and business rules are illustrative. Expected answers are proposed review labels.",
+  "sources": {
+    "SO24": {"url":"https://survey.stackoverflow.co/2024/ai","locator":"Section 3.1, AI tools in the development process"},
+    "SO25": {"url":"https://survey.stackoverflow.co/2025/ai","locator":"Section 3.1, AI tools in the development process"},
+    "METHOD": {"url":"https://survey.stackoverflow.co/2025/methodology","locator":"Section 6.1, recruitment and field dates"},
+    "FEB": {"url":"https://www2.census.gov/retail/releases/historical/ecomm/24q4.pdf","locator":"February 19, 2025 release, Table 1 on page 3, Q4 2024. See also the revision notice on page 1."},
+    "MAY": {"url":"https://www2.census.gov/retail/releases/historical/ecomm/25q1.pdf","locator":"May 19, 2025 release, Table 1 on page 2, Q4 2024 and Q1 2025. See also page 1 and the confidence interval footnote."}
+  },
+  "cases": [
+    {
+      "id":"S1","sources":["SO25"],"claim":"In Stack Overflow’s 2025 survey, 84% of respondents reported using AI tools for development or planning to do so.",
+      "expected":"supported","check":"Keep both usage and intent, the survey year and the surveyed group."
+    },
+    {
+      "id":"S2","sources":["SO25","METHOD"],"claim":"84% of all developers worldwide used AI tools every day in 2025.",
+      "expected":"scope_mismatch","check":"The 84% includes plans. The daily figure of 51% applies to professional developers surveyed. Recruitment favored people engaged with Stack Overflow."
+    },
+    {
+      "id":"S3","sources":["SO25"],"claim":"In 2025, 84% of software teams paid for an AI coding assistant.",
+      "expected":"insufficient","check":"The cited measure captures use or plans among individuals. Team purchasing requires separate evidence. Do not estimate paid seats from it."
+    },
+    {
+      "id":"S4","sources":["SO24","SO25"],"claim":"The reported share of respondents using or planning to use AI development tools rose 8 percentage points from the 2024 survey to the 2025 survey.",
+      "expected":"supported","check":"84 minus 76 is 8 percentage points. This compares reported shares across survey samples."
+    },
+    {
+      "id":"S5","sources":["SO24","SO25"],"claim":"The share of respondents using or planning to use AI development tools rose by 8% in relative terms from 2024 to 2025.",
+      "expected":"contradicted","check":"Using the rounded shares, (84 - 76) / 76 is about 10.5% relative growth. The absolute difference is 8 percentage points."
+    },
+    {
+      "id":"S6","sources":["SO25","METHOD"],"claim":"The 2025 survey randomly sampled developers from a worldwide register.",
+      "expected":"contradicted","check":"Recruitment used mainly Stack Overflow channels, with some Reddit advertising. Cite the methods section."
+    },
+    {
+      "id":"C1","sources":["FEB","MAY"],"claim":"In February 2025 the Census Bureau initially put adjusted US retail e-commerce sales for Q4 2024 at $308.91 billion.",
+      "expected":"supported","check":"The February estimate was 308,910 million dollars. This claim explicitly describes the initial publication and remains valid after revision."
+    },
+    {
+      "id":"C2","sources":["FEB","MAY"],"claim":"As of the May 19, 2025 release, adjusted US retail e-commerce sales for Q4 2024 were estimated at $308.91 billion.",
+      "expected":"superseded","check":"May restated Q4 to 300,357 million dollars. Use $300.36 billion at two decimals and preserve the release date."
+    },
+    {
+      "id":"C3","sources":["FEB","MAY"],"claim":"Adjusted US retail e-commerce sales fell by $8.55 billion from Q4 2024 to Q1 2025.",
+      "expected":"contradicted","check":"The two Q4 estimates differ by $8.553 billion. The May release compares Q1 at $300.226 billion to Q4 at $300.357 billion, a $0.131 billion difference described as virtually unchanged."
+    },
+    {
+      "id":"C4","sources":["MAY"],"claim":"In the May 2025 release, unadjusted US retail e-commerce sales were 17.8% of total US retail sales in Q4 2024.",
+      "expected":"supported","check":"Use the unadjusted Q4 row. The adjusted share of 16.2% measures a different series."
+    },
+    {
+      "id":"C5","sources":["FEB","MAY"],"claim":"Our hypothetical expansion rule requires adjusted quarterly US retail e-commerce sales above $305 billion. Q4 2024 still qualified after the May 2025 revision.",
+      "expected":"contradicted","check":"Keep the threshold as a user assumption. The original value cleared it by $3.91 billion. The restated value missed by $4.643 billion. Flag the linked decision for review."
+    },
+    {
+      "id":"C6","sources":["MAY"],"claim":"The Q1 2025 US retail e-commerce figures prove that higher delivery fees caused shoppers to spend less online.",
+      "expected":"insufficient","check":"Aggregate quarterly sales alone cannot establish this cause. Require evidence that measures fee changes and accounts for competing explanations."
+    }
+  ]
+}

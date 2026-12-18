@@ -1,0 +1,26 @@
+name: Request a feature
+description: Tell me what would make IntelGraph more useful to you.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for the idea! This page is public. Please use made-up examples and leave out confidential material."
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      placeholder: I review weekly growth reports and need to compare them with last week's figures.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a helpful result look like?
+      placeholder: I'd like to see which figures changed, with the previous and current values side by side.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example or current workaround
+      description: Optional. A sentence or two is enough.

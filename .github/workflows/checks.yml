@@ -1,0 +1,27 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: node src/cli.ts examples/brief.md
+      - run: npm ci
+      - run: npm test
+      - run: npm run evaluate
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise the production build
+        run: |
+          node server/main.ts &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:4173/api/health
+          npm run smoke

@@ -1,0 +1,26 @@
+name: Report a problem
+description: Report a wrong verdict, unexpected behavior or a setup problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use public or invented examples. Omit private files, keys and personal data. Please do not disclose security vulnerabilities in public issues."
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce this?
+      description: Include the mode, steps or command, and a short example if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: For a disputed verdict, a public source and the relevant section are helpful.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Environment
+      placeholder: Windows 11, Edge, Node 24.12, Web off, no Ollama
